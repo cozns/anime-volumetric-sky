@@ -1,0 +1,5 @@
+// Written by PublishManual: number ordered lists with the browser's own markers, which keep the start number
+// (the theme's counter starts every list at 1, so steps after a table or a picture would restart).
+.main-content ol { list-style-type: decimal; }
+.main-content ol > li::before { content: none; }
+.main-content ol > li ol { list-style-type: lower-alpha; }

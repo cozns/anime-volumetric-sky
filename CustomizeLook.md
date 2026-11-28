@@ -58,6 +58,7 @@ Steps:
 | `C_AVS_SummerBlue_CloudLight` | `C_MySky_RoseDusk_CloudLight` |
 
    Copy only the curves you change; the others stay the product's.
+{: start="3"}
 3. Open each copied curve (double-click). The curve editor shows four lines (R, G, B, A). On each of R, G and B, click
    the key at time **0.75** and type its value:
 
@@ -69,6 +70,7 @@ Steps:
 
    Leave A as it is. The values are the colour you see (sRGB, 0 to 1). If you make a **Horizon** key brighter than the
    brightest one (noon), also raise the colour set's **Horizon Peak Luminance**, or the fog and rain get too bright.
+{: start="4"}
 4. Open `CA_MySky_Palette_RoseDusk`. Under **Gradient Curves**, set row 0 to `C_MySky_RoseDusk_Zenith`, row 1 to
    `C_MySky_RoseDusk_Horizon` and row 4 to `C_MySky_RoseDusk_CloudLight`. Keep the order of the rows and keep
    **Disable All Adjustments** on.
@@ -100,6 +102,7 @@ Steps:
 | `DA_AVS_WeatherCycleEntry_Rain` | `DA_MySky_WeatherCycleEntry_Drizzle` |
 | `DA_AVS_WeatherCycle_Default` | `DA_MySky_WeatherCycle` |
 
+{: start="2"}
 2. Open `DA_MySky_Weather_Drizzle` and set:
 
 | Value | Drizzle | What it does |
@@ -113,6 +116,7 @@ Steps:
 | `FogDensity` | 0.004 | the fog this weather adds (times the rig's Weather Fog Scale) |
 | `WindSpeedScale` | 0.6 | the rain's slant (wind speed multiplier) |
 
+{: start="3"}
 3. Open `DA_MySky_WeatherCycleEntry_Drizzle` and set:
 
 | Value | | |
@@ -120,6 +124,7 @@ Steps:
 | `Preset` | `DA_MySky_Weather_Drizzle` | the weather of this row |
 | `Weight` | 2 | how often it comes, against the other rows' weights |
 
+{: start="4"}
 4. Open `DA_MySky_WeatherCycle`. Under **Entries**, add a row (+) and set it to `DA_MySky_WeatherCycleEntry_Drizzle`.
 5. Select the rig and set **Weather Table** (Sky Rig | Weather) to `DA_MySky_WeatherCycle`. With **Auto Weather** on,
    the drizzle now comes in the order like the others.
@@ -151,6 +156,7 @@ Steps:
 | `cloud_shade_mid_at` | 0.42 | light below this is the shadow step |
 | `cloud_shade_light_at` | 0.6 | light above this is the lit step |
 
+{: start="3"}
 3. Open `MI_MySky_Sky_Thin`, tick and set:
 
 | Value | Thin | What it does |
@@ -162,6 +168,7 @@ Steps:
 | `cloud_detail_amount` | 1 | how lumpy the edges are |
 | `streak_amount` | 1 | the thin streaks high in the sky |
 
+{: start="4"}
 4. Select the rig and set **Sky Material Asset** to one of the copies.
 
 What each value does, three steps of one value with the others left (the middle is the product's):

@@ -61,6 +61,7 @@ Do not keep another sky in the same level (Sky Atmosphere, Volumetric Cloud, `BP
 | `Floor` | keep |
 | `PlayerStart` | keep |
 
+{: start="3"}
 3. In the **Content Browser**, open `AnimeVolumetricSky/Blueprints` and drag **`BP_AVS_SkyRig`** into the viewport.
 4. In the **Details** panel, set its **Location** to `0, 0, 0` (the sky is a large sphere around the actor; keep it near
    the middle of your level).
@@ -96,6 +97,7 @@ What you should see: the same sky; there is no ground yet (add your own).
 | Drive Fog | on (the fog then takes the sky's colours; with it off, a fog made for Sky Atmosphere shows a black band below the horizon) |
 | Fog Base Density, Weather Fog Scale | as on the rig (section 3, "More fog") |
 
+{: start="5"}
 5. Optional parts. Drag them in and set their links in the Details panel:
 
 | Part | Link |
