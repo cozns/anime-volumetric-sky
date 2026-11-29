@@ -12,6 +12,8 @@ nav_order: 11
 - Sun and moon disks drawn brighter than the screen white, so bloom and lens flares catch them; moon phases and stars.
 - Five weathers (clear, cloudy, rain, snow, storm) with smooth changes, a weather order table, lightning, rain and snow
   kept out from under roofs.
+- Rain, snow and storm clouds whose own light shows lit tops, mid tones and shade, lightning that lights a spot inside the clouds, rain and snow
+  that show against a bright sky.
 - Fog that takes the sky's colours, with a base density and a weather scale.
 - `BP_AVS_SkyRig`: one actor with its own sun, sky light, fog, clock, weather cycle and rain and snow; or the parts with
   your own lights.

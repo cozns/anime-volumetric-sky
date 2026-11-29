@@ -200,6 +200,41 @@ Asset** to `MI_MySky_Rain` (the snow: **Snow Material Asset**).
 ![Longer, brighter streaks](img/customize/ex3_rain_after.jpg)
 ![Rain streak length](img/customize/sweep_rain_streak.jpg)
 
+More values of the rain and snow instances:
+
+| Value | Rain / Snow | What it does |
+|---|---|---|
+| `faint_strength` | 0.4 / – | how much the streaks brighten the sky behind them (they only add light, never darken) |
+| `refraction_strength` | 1.5 / – | how much a streak picks up the light around it (bright windows and lamps glow through the rain) |
+| `near_share` | 0.4 / 0.8 | the share of the drops or flakes that fall close to the camera (in front of near walls, large on the screen) |
+| `near_box` | 0.35 / 0.42 | how close: the size of that near box against the whole box |
+| `snow_color` | – / (2, 2, 2, 1) | the flakes' colour; above 1 they show brighter than a white sky |
+| `size_min`, `size_max` | – / 0.032, 0.04 | the flakes' size in metres |
+| `near_fade_min`, `near_fade_max` | – / 3, 5 | the flakes closer than this (metres) fade out, so none is drawn large right in front of the camera |
+
+### Rain clouds, the storm and the lightning
+
+Under rain, snow and storm the clouds show lit tops, mid tones and shade instead of one grey, and the weather's fog stays low.
+Two values of a weather preset do this (copy `DA_AVS_Weather_Rain` as in Example 2 and change the copy):
+
+| Value (weather preset) | Rain | What it does |
+|---|---|---|
+| `CloudForm` | 0.8 | 0 to 2: the light inside the clouds is spread over the shadow, mid and light steps (0: as the darkness and tint leave them; snow and storm 1) |
+| `FogFalloffScale` | 5 | how much faster the weather's fog thins with height (above 1 the fog stays low: the far hills are hazed, the clouds above stay clear; 1 changes nothing) |
+
+How far the light is spread, for every weather, is in the sky material instance (copy `MI_AVS_Sky` as above; each
+value has a tooltip): `avs_form_rise` (0.5: how far the light leans to the height inside the cloud, for lit tops and dark
+hollows), `avs_form_stretch` (1: how much the light is spread over the three steps; 0 leaves a thick overcast layer in
+one or two steps), `avs_form_from` and `avs_form_to` (0.065 and 0.365: the light values that become the darkest and the
+brightest; raise `avs_form_from` for more shadow, lower `avs_form_to` for more light), `avs_form_light_contrast` (0.5: how
+far the light colour moves away from the mid colour; 0 keeps the palette's light colour). The shapes come from the
+clouds themselves: no pattern is laid over them.
+
+Each lightning flash lights one spot inside the clouds; the spot moves with every flash (from Flow Seconds and the cloud
+seed, so every machine sees the same). The sky's values (on the rig: its **Sky** component, **Child Actor Template**):
+`LightningSpotShare` (0.8: the share of the flash in the spot; 0 brightens the whole sky evenly),
+`LightningSpotRadiusDeg` (9) and `LightningSpotGain` (8: the spot's brightness at its middle).
+
 ### The fog and the sun disk
 
 These are the rig's own values (no copy needed): select the rig.
@@ -208,6 +243,7 @@ These are the rig's own values (no copy needed): select the rig.
 |---|---|---|
 | `FogBaseDensity` | 0.03 | fog at every hour and in every weather (the same units as the fog's Fog Density) |
 | `WeatherFogScale` | 2 | how much the weather adds to the fog (times the preset's Fog Density; 0: the weather adds none) |
+| `FogHeightFalloff` | 0.2 (the product's) | how fast the fog thins with height in fair weather (rain, snow and storm multiply it by their Fog Falloff Scale) |
 | `SunDiskStrength` | 32 | how many times the screen white the sun disk is drawn (with bloom it glows) |
 
 ![The product's fog and sun](img/customize/ex3_rig_before.jpg)
@@ -216,8 +252,8 @@ These are the rig's own values (no copy needed): select the rig.
 ![Weather fog scale in rain](img/customize/sweep_fog_scale.jpg)
 ![Sun disk strength](img/customize/sweep_sun_disk.jpg)
 
-The fog's shape (how it thins with height, where it starts, volumetric fog) is on the rig's **Fog** component; the sky
-sets only its density and colour.
+The fog's start distance and volumetric fog are on the rig's **Fog** component; the sky sets its density, its height
+falloff and its colour.
 
 ## Where to look next
 

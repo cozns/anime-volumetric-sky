@@ -48,8 +48,9 @@ Variables in a category ending in *Internal* are the Blueprint's own state; do n
 | `WindSpeed` | Sky Rig\|Flow | 30.0 | Speed of the clouds, 0 to 100 m/s. |
 | `CloudSeed` | Sky Rig\|Flow | 0 | Seed of the cloud layout. |
 | `MoonPhase` | Sky Rig\|Flow | 0.5 | Moon phase (how full the moon is), 0 to 1 (wrapped): 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter. Not the hours the moon is up: it rises in the east about 18:00 and sets in the west about 6:00. |
-| `bDriveFog` | Sky Rig\|Fog | true | The sky sets the density and colours of the rig's Fog component: Fog Base Density + the weather's fog x Weather Fog Scale, coloured as the sky just above the horizon (away from the sun; its sun-side light toward the sun's side). Off: the sky leaves the fog as you set it on the Fog component. |
-| `FogBaseDensity` | Sky Rig\|Fog | 0.0 | Fog density added at every hour and in every weather, in the Exponential Height Fog's Fog Density units (the number you would give the fog). Raise it for more fog; the weather still adds its own on top. Shape the fog (height falloff, start distance, volumetric fog) on the rig's Fog component. |
+| `bDriveFog` | Sky Rig\|Fog | true | The sky sets the density, height falloff and colours of the rig's Fog component: Fog Base Density + the weather's fog x Weather Fog Scale, coloured as the sky just above the horizon (away from the sun; its sun-side light toward the sun's side). Off: the sky leaves the fog as you set it on the Fog component. |
+| `FogBaseDensity` | Sky Rig\|Fog | 0.0 | Fog density added at every hour and in every weather, in the Exponential Height Fog's Fog Density units (the number you would give the fog). Raise it for more fog; the weather still adds its own on top. Shape the fog (start distance, volumetric fog) on the rig's Fog component; its height falloff comes from Fog Height Falloff while Drive Fog is on. |
+| `FogHeightFalloff` | Sky Rig\|Fog | 0.2 | With Drive Fog on: the Fog component's Fog Height Falloff in fair weather. Rain, snow and storm multiply it by their Fog Falloff Scale, so their fog stays low and the clouds above stay clear. |
 | `WeatherFogScale` | Sky Rig\|Fog | 1.0 | How much the weather changes the fog: multiplies the weather preset's Fog Density (rain and storm add fog, clear adds none). 0: the weather does not change the fog, which stays at Fog Base Density. |
 | `SkyActor` | Sky Rig\|Parts | None | The sky actor of the rig (its Sky child), found by Connect. |
 | `ClockActor` | Sky Rig\|Parts | None | The clock of the rig (its Clock child), found by Connect. |
@@ -125,6 +126,9 @@ Variables in a category ending in *Internal* are the Blueprint's own state; do n
 | `LightningColor` | Sky\|Look | (0.86, 0.9, 1.0, 1.0) | Colour the sky and clouds flash with lightning. |
 | `LightningBrightness` | Sky\|Look | 0.16 | Brightness the lightning adds at full strength. |
 | `LightningSkyShare` | Sky\|Look | 0.5 | Share of the lightning on the sky without clouds (the clouds get all of it). |
+| `LightningSpotShare` | Sky\|Look | 0.8 | Share of a lightning flash that lights one spot inside the clouds; the rest brightens the whole sky. The spot moves with each flash (from Flow Seconds and the seed, the same on every machine). 0 brightens the whole sky evenly. |
+| `LightningSpotRadiusDeg` | Sky\|Look | 9.0 | Radius of the spot the lightning lights in the clouds, degrees. |
+| `LightningSpotGain` | Sky\|Look | 8.0 | Brightness at the middle of the lightning spot, times Lightning Brightness. |
 | `SunLight` | Sky\|Links | None | Directional light that follows the sun (and the moon at night). Empty: no light is touched. |
 | `bDriveLightDirection` | Sky\|Links | true | Turn the linked light toward the sun or moon. |
 | `bDriveLightColor` | Sky\|Links | true | Set the linked light's colour. |
@@ -138,6 +142,7 @@ Variables in a category ending in *Internal* are the Blueprint's own state; do n
 | `Fog` | Sky\|Links | None | Height fog for the weather. Empty: not touched. |
 | `bDriveFog` | Sky\|Links | false | Set the linked fog's density and colours (off by default): the density is Fog Base Density + the weather's fog x Weather Fog Scale; the colour is the sky's just above the horizon away from the sun, and the sun-side light (Directional Inscattering Color) brings it to the sky's toward the sun. Off: the fog keeps what you set on it. |
 | `FogBaseDensity` | Sky\|Links | 0.0 | With Drive Fog on: fog density added at every hour and in every weather, in the Exponential Height Fog's Fog Density units (the number you would give the fog). Raise it for more fog; the weather still adds its own on top. |
+| `FogHeightFalloff` | Sky\|Links | 0.2 | With Drive Fog on: the fog's Fog Height Falloff in fair weather. The weather multiplies it by its Fog Falloff Scale (rain, snow and storm keep their fog low, so the clouds above stay clear). |
 | `WeatherFogScale` | Sky\|Links | 1.0 | With Drive Fog on: how much the weather changes the fog (multiplies the weather preset's Fog Density). 0: the weather does not change the fog, which stays at Fog Base Density. |
 | `bLightningLight` | Sky\|Links | true | Light the scene with lightning (the Lightning Light component, no shadows). Off: the component stays dark and hidden. Depending on the combination of your lights' Forward Shading Priority values, the editor may show a yellow warning while lightning flashes. |
 | `LightningLightEnergy` | Sky\|Links | 0.9 | Energy of the lightning light at full strength (times Light Intensity Scale). |
@@ -351,6 +356,8 @@ Math helpers: `AVS_BlendAt`, `AVS_EntryIndex`, `AVS_EntryWeight`, `AVS_SeedMix`,
 | `RainAmount` | Weather\|Ground | 0.0 | Rain amount, 0 to 1. |
 | `SnowAmount` | Weather\|Ground | 0.0 | Snow amount, 0 to 1. |
 | `LightningPerMinute` | Weather\|Ground | 0.0 | Lightning flashes per minute. 0 never flashes. |
+| `CloudForm` | Weather\|Sky | 0.0 | Shape of the clouds under this weather, 0 to 2: the light inside the clouds is spread over the shadow, mid and light steps, with lit tops and dark hollows, so a thick overcast layer is not one grey. 0 draws the clouds as the other values leave them. |
+| `FogFalloffScale` | Weather\|Ground | 0.0 | How much faster the linked fog thins with height under this weather (the fog's Fog Height Falloff is the sky's Fog Height Falloff times this, when Drive Fog is on). Above 1 keeps the weather's fog low: the ground and the far hills are hazed and the clouds above stay clear. 1 changes nothing. |
 
 ## PDA_AVS_WeatherCycle
 
