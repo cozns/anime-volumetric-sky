@@ -193,12 +193,16 @@ Open them from `AnimeVolumetricSky/Maps`. Start with the tutorial level.
 ### The demo lake and its control panel
 
 The lake has one cabin on stilts, low ridges on the horizon and water to the horizon. The water mirrors the sky, the
-cabin and the ridges, and ripples: the ripples rise and fall in place (they do not drift one way), grow rougher with the
-rig's wind (Wind Speed times the weather's wind; the direction does not show on the water) and roughest in a storm, stop
-when there is no wind, show rings of drops in the rain, stretch the sun and the moon into a glitter path, and calm down
-toward the horizon. They are made from the sky's own Flow Seconds, so every player sees the same
+cabin and the ridges at a low angle and shows its own blue-green (the sky's light, greyer in bad weather) when you look
+down. Long and short waves travel every way, so the water moves but the pattern as a whole does not drift one way, with
+rougher and calmer patches. The weather sets the waves (the rig's Wind Speed times the weather's wind; the direction does
+not show on the water): calm in Clear and Snow, windy in Cloudy, and in Rain and Storm the waves lie down under rings of
+drops that fall at random places. The sun and the moon stretch into a glitter path, and the water calms down toward the
+horizon. All of it is made from the sky's own Flow Seconds, so every player sees the same
 water, and Sequencer and Movie Render Queue give the same pictures. The water material (`Demo/M_AVS_DemoWater`) is an
-example of reading the sky's values (`MPC_AVS`: Flow Seconds, wind, rain) in your own material. The cabin's windows glow
+example of reading the sky's values (`MPC_AVS`: Flow Seconds, wind, rain) in your own material; the strength of the waves
+and the rings, the mirror and the water's colours are parameters of `Demo/MI_AVS_DemoWater` (hover a parameter for what it
+does). The cabin's windows glow
 at night and a light beside them lights the rain. View goes through the wide lake, the cabin, the sunset, the moon, the
 cabin's deck and the sky straight up.
 
@@ -219,7 +223,7 @@ The water is a lit, smooth surface: the engine's reflection draws the sky, the c
 (Lumen with the showcase look; with it off, what your project uses, such as screen space reflections), so the fog, the
 shadows and the light lie on the water as on everything else. Where a reflection finds nothing, it shows the sky light's
 capture of the sky (the lake's rig captures it at 512 for sharper clouds). The water draws only its own glitter under
-the sun and the moon and the shallow floor near your feet.
+the sun and the moon and its own colour where it does not mirror.
 
 - In the editor, select **SkyRig** and change the values of section 3 (the water and the mountains follow at play; in the
   editor, select **DemoLake** and press **Sync To Rig** in its Details after changing the palette or the quality).
