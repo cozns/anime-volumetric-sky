@@ -27,24 +27,24 @@ rounds (the weather rows: 4 rounds).
 
 Measured on: NVIDIA GeForce RTX 4060 Ti, 1920 x 1080, screen percentage 100, Unreal Engine 5.8, the default rendering
 settings of a new project. The scene: our test level with the sky only, noon, the default colour set, the camera
-looking 35 degrees up with a 70 degree vertical field of view, the clouds flowing. Measured on 27 November 2026.
+looking 35 degrees up with a 70 degree vertical field of view, the clouds flowing. Measured on 29 November 2026.
 
 | Cloud Quality | Coverage 0.25 | Coverage 0.5 | Coverage 1.0 |
 |---|---|---|---|
-| 2 high (default) | 0.97 ms | 1.17 ms | 0.87 ms |
-| 1 medium | 0.71 ms | 0.86 ms | 0.70 ms |
-| 0 low | 0.60 ms | 0.75 ms | 0.66 ms |
+| 2 high (default) | 1.02 ms | 1.20 ms | 0.93 ms |
+| 1 medium | 0.72 ms | 0.91 ms | 0.75 ms |
+| 0 low | 0.61 ms | 0.75 ms | 0.71 ms |
 
 | Weather (coverage 0.5) | High | Medium | Low |
 |---|---|---|---|
-| Storm | 0.85 ms | 0.71 ms | 0.70 ms |
-| Changing from clear to storm (near the end of the change) | 0.93 ms | 0.78 ms | 0.75 ms |
+| Storm | 0.92 ms | 0.80 ms | 0.75 ms |
+| Changing from clear to storm (near the end of the change) | 1.00 ms | 0.92 ms | 0.78 ms |
 
 | Other parts | Cost |
 |---|---|
-| Rain (full amount, roof map on, the camera moving each frame) | 0.18 ms of GPU |
-| Snow (the same) | 0.14 ms of GPU |
-| The clock moving the sky (game thread, one frame, `-game`) | 0.18 ms clear, 0.19 ms storm |
+| Rain (full amount, roof map on, the camera moving each frame) | 0.45 ms of GPU |
+| Snow (the same) | 0.32 ms of GPU |
+| The clock moving the sky (game thread, one frame, `-game`) | 0.22 ms clear, 0.24 ms storm |
 
 **Your scene will differ.** The numbers depend on your GPU, your resolution, how much of the screen is sky, the weather
 and the rest of your scene. Measure in your own level (for example with the console command `stat gpu`).
